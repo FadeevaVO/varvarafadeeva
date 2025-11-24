@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Преподаватель английского — сайт‑визитка</title>
+  <style>
+    :root {
+      --pink: #e4097f;
+      --green: #79b833;
+      --yellow: #fff500;
+      --dark: #aa93ab;
+      --light: #f7f7fb;
+      --text-main: #222222;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #ffffff 0, #f7f3ff 40%, #ffffff 100%);
+      color: var(--text-main);
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ====== TOP BAR ====== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(90deg, rgba(228, 9, 127, 0.9), rgba(80, 76, 83, 0.95));
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    .logo-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--pink), var(--yellow));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      font-size: 14px;
+    }
+
+    .nav-link {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background: #ffffff;
+      color: var(--dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 56px 16px 72px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: -120px;
+      background: linear-gradient(135deg, var(--dark) 25%, #6c6670 75%);
+      transform: skewY(-8deg);
+      z-index: -2;
+    }
+
+    .hero::after {
+      inset: auto;
+      top: 35%;
+      height: 280px;
+      background: linear-gradient(135deg, var(--pink), var(--green));
+      transform: skewY(-8deg);
+      opacity: 0.85;
+      z-index: -1;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+      color: #ffffff;
+    }
+
+    @media (max-width: 800px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero::after {
+        top: 50%;
+      }
+    }
+
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 18px;
+    }
+
+    .hero-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--yellow);
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 4vw, 40px);
+      line-height: 1.1;
+      margin-bottom: 14px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      margin-bottom: 22px;
+      max-width: 460px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .hero-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--yellow), var(--pink));
+      color: #1f1722;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-ghost {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: transparent;
+      color: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost span {
+      font-size: 18px;
+    }
+
+    .hero-note {
+      margin-top: 10px;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--dark);
+      border-radius: 24px;
+      padding: 20px 20px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "ENG";
+      position: absolute;
+      right: -12px;
+      top: -26px;
+      font-size: 60px;
+      font-weight: 900;
+      color: rgba(0, 0, 0, 0.04);
+      transform: rotate(20deg);
+    }
+
+    .teacher-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pink);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .teacher-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .teacher-tagline {
+      font-size: 13px;
+      color: #55525a;
+      margin-bottom: 14px;
+    }
+
+    .teacher-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .badge.green {
+      background: rgba(121, 184, 51, 0.12);
+      border: 1px solid rgba(121, 184, 51, 0.4);
+      color: #45691a;
+    }
+
+    .badge.pink {
+      background: rgba(228, 9, 127, 0.08);
+      border: 1px solid rgba(228, 9, 127, 0.4);
+      color: #a10652;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .hero-meta-item {
+      background: var(--light);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .hero-meta-title {
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .hero-meta-text {
+      opacity: 0.9;
+    }
+
+    /* ====== SECTION BASE ====== */
+    section {
+      padding: 40px 16px 48px;
+    }
+
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--dark);
+    }
+
+    .section-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #77727f;
+    }
+
+    /* ====== ABOUT ====== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-text {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+      border: 1px solid #ece7f3;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .about-highlights {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-highlight {
+      border-radius: 16px;
+      padding: 10px 12px;
+      background: var(--light);
+      border-left: 4px solid var(--pink);
+    }
+
+    .about-highlight:nth-child(2) {
+      border-left-color: var(--green);
+    }
+
+    .about-highlight:nth-child(3) {
+      border-left-color: var(--yellow);
+    }
+
+    .about-highlight strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    /* ====== FORMATS ====== */
+    .pill-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #ffffff;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+      border: 1px solid #ece7f3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-bar {
+      position: absolute;
+      right: -40px;
+      top: 14px;
+      width: 120px;
+      height: 10px;
+      border-radius: 999px;
+      transform: rotate(-18deg);
+      opacity: 0.55;
+      background: linear-gradient(90deg, var(--pink), var(--green));
+    }
+
+    .card-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #a19aa8;
+      margin-bottom: 10px;
+    }
+
+    .card-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* ====== CTA STRIP ====== */
+    .cta-strip {
+      padding: 26px 16px 30px;
+    }
+
+    .cta-box {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--dark), #2d2830);
+      border-radius: 22px;
+      padding: 18px 18px 18px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cta-box::before,
+    .cta-box::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(4px);
+    }
+
+    .cta-box::before {
+      width: 260px;
+      height: 50px;
+      background: var(--pink);
+      top: -26px;
+      left: -40px;
+      transform: rotate(-10deg);
+    }
+
+    .cta-box::after {
+      width: 260px;
+      height: 50px;
+      background: var(--green);
+      bottom: -26px;
+      right: -40px;
+      transform: rotate(-10deg);
+    }
+
+    @media (max-width: 800px) {
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cta-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .cta-sub {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .cta-note {
+      font-size: 11px;
+      opacity: 0.8;
+      max-width: 230px;
+    }
+
+    /* ====== TESTIMONIALS / FOCUS ====== */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .focus-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+      border: 1px solid #ece7f3;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .tag-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(121, 184, 51, 0.12);
+      border: 1px solid rgba(121, 184, 51, 0.5);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 10px;
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .focus-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+    }
+
+    .quote-card {
+      background: var(--light);
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      font-size: 13px;
+      position: relative;
+    }
+
+    .quote-card::before {
+      content: "\201C";
+      position: absolute;
+      top: 6px;
+      left: 12px;
+      font-size: 26px;
+      color: rgba(0, 0, 0, 0.15);
+    }
+
+    .quote-text {
+      margin: 6px 0 6px 16px;
+    }
+
+    .quote-author {
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 16px;
+    }
+
+    /* ====== CONTACTS ====== */
+    #contacts {
+      background: #ffffff;
+      border-top: 4px solid var(--pink);
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-text {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .contact-rows {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .contact-row span.label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #88838f;
+      display: block;
+    }
+
+    .contact-row strong {
+      font-size: 15px;
+    }
+
+    .contact-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .contact-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--light);
+      border: 1px solid #e1dbea;
+    }
+
+    form {
+      background: var(--light);
+      border-radius: 18px;
+      padding: 14px 14px 16px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-row {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #7a7383;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #d7cfeb;
+      padding: 8px 10px;
+      font: inherit;
+      resize: vertical;
+      min-height: 40px;
+    }
+
+    textarea {
+      min-height: 90px;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid var(--pink);
+      outline-offset: 1px;
+      border-color: transparent;
+    }
+
+    .form-note {
+      font-size: 11px;
+      color: #7c7685;
+      margin-top: 6px;
+    }
+
+    .btn-submit {
+      margin-top: 4px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--green), var(--pink));
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    footer {
+      padding: 16px;
+      font-size: 11px;
+      text-align: center;
+      color: #8e8898;
+      background: #f3effa;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="header-inner">
+        <div class="logo-block">
+          <div class="logo-pill">ENG</div>
+          <div>Varvara Fadeeva</div>
+        </div>
+        <nav>
+          <a href="#about" class="nav-link">Обо мне</a>
+          <a href="#formats" class="nav-link">Форматы занятий</a>
+          <a href="#focus" class="nav-link">Кому подойдёт</a>
+          <a href="#contacts" class="nav-link">Записаться</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-tagline"><span class="hero-tag-dot"></span> личный преподаватель английского</div>
+            <h1 class="hero-title">Английский, который<br />становится привычкой</h1>
+            <p class="hero-subtitle">Помогаю детям и взрослым подружиться с английским: без скучных правил, с яркими заданиями и живым языком.</p>
+
+            <div class="hero-pills">
+              <div class="hero-pill">Онлайн школьники 7–17 лет</div>
+              <div class="hero-pill">Оффлайн занятия в клубе "Англичанка" дошкольники 5+ и школьники всех возрастов</div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#contacts"><button class="btn-primary">Записаться на пробный урок</button></a>
+              <a href="#formats"><button class="btn-ghost"><span>▶</span> Как проходят занятия</button></a>
+            </div>
+
+            <div class="hero-note">Пробный урок — 30 минут онлайн или офлайн, знакомимся и выбираем формат под ваши цели.</div>
+          </div>
+
+          <aside class="hero-card" aria-label="Краткая визитка преподавателя">
+            <div class="teacher-label">преподаватель английского</div>
+            <div class="teacher-name">Варвара Олеговна Фадеева</div>
+            <div class="teacher-tagline">Разрабатываю авторские задания и игры, чтобы английский ассоциировался не с тестами, а с удовольствием.</div>
+
+            <div class="teacher-badges">
+              <span class="badge green">игровой подход</span>
+              <span class="badge pink">понятные объяснения</span>
+            </div>
+
+            <div class="hero-meta">
+              <div class="hero-meta-item">
+                <div class="hero-meta-title">Опыт</div>
+                <div class="hero-meta-text">Более 15 лет занятий с детьми всех возрастов.</div>
+              </div>
+              <div class="hero-meta-item">
+                <div class="hero-meta-title">Формат</div>
+                <div class="hero-meta-text">Онлайн по всему миру или офлайн в клубе "Англичанка".</div>
+              </div>
+              <div class="hero-meta-item">
+                <div class="hero-meta-title">Специализация</div>
+                <div class="hero-meta-text">Школьная программа, разговорный, экзамены.</div>
+              </div>
+              <div class="hero-meta-item">
+                <div class="hero-meta-title">Материалы</div>
+                <div class="hero-meta-text">Авторские игры, презентации, интерактив.</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-inner">
+          <div class="section-heading">
+            <h2 class="section-title">Обо мне</h2>
+            <div class="section-tag">чтобы вы понимали, кому доверяете английский</div>
+          </div>
+
+          <div class="about-grid">
+            <article class="about-text">
+              <p>Я помогаю полюбить английский, даже если раньше он ассоциировался только с учебником и красной ручкой. На уроках много говорим, играем, разбираем сериалы, песни и ситуации из жизни. Грамматика &mdash; не цель сама по себе, а инструмент, чтобы свободно пользоваться языком.</p>
+              <p>Программу подстраиваю под ученика: школьникам &mdash; аккуратная поддержка по программе и подготовка к экзаменам, взрослым &mdash; живой разговорный язык под работу, путешествия и переезд.</p>
+            </article>
+
+            <div class="about-highlights">
+              <div class="about-highlight">
+                <strong>Для детей</strong>
+                Играем в онлайн-квесты, викторины и настолки, чтобы слова и грамматика запоминались в действии, а не в таблице.
+              </div>
+              <div class="about-highlight">
+                <strong>Для подростков</strong>
+                Разговариваем на важные темы, разбираем фильмы, мемы и реальные диалоги &mdash; без неловкости и скуки.
+              </div>
+              <div class="about-highlight">
+                <strong>Для взрослых</strong>
+                Строю занятия вокруг ваших целей: собеседование, переезд, путешествия, общение с коллегами и клиентами.
+              </div>
+              <div class="about-highlight">
+                <strong>Структура + свобода</strong>
+                Есть чёткий план, но достаточно гибкости, чтобы подстраиваться под ваш темп и настроение.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="formats">
+        <div class="section-inner">
+          <div class="section-heading">
+            <h2 class="section-title">Форматы занятий</h2>
+            <div class="section-tag">выберите удобный режим</div>
+          </div>
+
+          <div class="pill-row">
+            <span class="pill">Онлайн по видеосвязи</span>
+            <span class="pill">Офлайн &mdash; мини-группа или индивидуально</span>
+            <span class="pill">Гибкий график</span>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <div class="card-bar"></div>
+              <div class="card-sub">школьники 8–12</div>
+              <h3 class="card-title">Игровые уроки</h3>
+              <ul class="card-list">
+                <li>Сюжетные задания, карточки, викторины.</li>
+                <li>Продвигаемся по школьной программе без стресса.</li>
+                <li>Работаем с чтением, говорением, письмом и аудированием.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-bar"></div>
+              <div class="card-sub">подростки</div>
+              <h3 class="card-title">Разговорный английский</h3>
+              <ul class="card-list">
+                <li>Уроки вокруг тем, которые реально интересны подросткам.</li>
+                <li>Снимаем языковой барьер, добавляем уверенности.</li>
+                <li>Поддержка по школе и подготовка к экзаменам.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-bar"></div>
+              <div class="card-sub">взрослые</div>
+              <h3 class="card-title">Английский для жизни</h3>
+              <ul class="card-list">
+                <li>Разговорная практика под ваши задачи: работа, путешествия, переезд.</li>
+                <li>Разбор реальных диалогов и материалов.</li>
+                <li>Домашние задания без перегруза.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-strip" aria-label="Пробный урок">
+        <div class="cta-box">
+          <div>
+            <div class="cta-title">Пробный урок без обязательств</div>
+            <div class="cta-sub">30 минут, чтобы познакомиться, понять уровень и наметить маршрут: цели, формат, график занятий.</div>
+          </div>
+          <div class="cta-actions">
+            <a href="#contacts"><button class="btn-primary" type="button">Хочу на пробный урок</button></a>
+            <div class="cta-note">Напишите удобный способ связи и время — я отвечу в течение дня.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="focus">
+        <div class="section-inner">
+          <div class="section-heading">
+            <h2 class="section-title">Кому подойдёт</h2>
+            <div class="section-tag">и с какими запросами работаю</div>
+          </div>
+
+          <div class="focus-grid">
+            <div class="focus-box">
+              <div class="tag-label"><span class="tag-dot"></span> основные запросы</div>
+              <ul class="focus-list">
+                <li>Помочь ребёнку полюбить английский и подтянуть оценки.</li>
+                <li>Подготовить к ОГЭ/ЕГЭ или внутреннему экзамену школы/вуза.</li>
+                <li>Прокачать разговорный английский для путешествий и переезда.</li>
+                <li>Сделать английский рабочим инструментом: переписка, звонки, встречи.</li>
+                <li>Вернуться к английскому после долгого перерыва и почувствовать уверенность.</li>
+              </ul>
+            </div>
+
+            <div class="quote-card">
+              <p class="quote-text">&laquo;Спасибо за то, что ребёнок сам напоминает о занятиях и просит не отменять уроки даже в выходные. Английский перестал быть наказанием и превратился в игру.&raquo;</p>
+              <p class="quote-author">— отзыв родителя ученика 5 класса</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacts">
+        <div class="section-inner">
+          <div class="section-heading">
+            <h2 class="section-title">Записаться на урок</h2>
+            <div class="section-tag">оставьте заявку — я свяжусь с вами</div>
+          </div>
+
+          <div class="contacts-grid">
+            <div class="contact-text">
+              <p>Расскажите пару слов о себе или ребёнке и цели занятий. Я предложу формат и график, а дальше вы решите, комфортно ли вам продолжать.</p>
+
+              <div class="contact-rows">
+                <div class="contact-row">
+                  <span class="label">мессенджер</span>
+                  <strong>Напишите сюда ваш Telegram / WhatsApp</strong>
+                </div>
+                <div class="contact-row">
+                  <span class="label">e-mail</span>
+                  <strong>example@mail.com</strong>
+                </div>
+              </div>
+
+              <div class="contact-chip-row">
+                <div class="contact-chip">Минимум формальностей</div>
+                <div class="contact-chip">Удобное время занятий</div>
+                <div class="contact-chip">Дружелюбная атмосфера</div>
+              </div>
+            </div>
+
+            <form>
+              <div class="form-row">
+                <label class="form-label" for="name">Имя</label>
+                <input id="name" type="text" name="name" placeholder="Как к вам обращаться" />
+              </div>
+
+              <div class="form-row">
+                <label class="form-label" for="contact">Контакты</label>
+                <input id="contact" type="text" name="contact" placeholder="Telegram, WhatsApp или e-mail" />
+              </div>
+
+              <div class="form-row">
+                <label class="form-label" for="message">Цель занятий</label>
+                <textarea id="message" name="message" placeholder="Класс ребёнка, уровень, цели, удобное время и формат..."></textarea>
+              </div>
+
+              <button class="btn-submit" type="submit">Отправить заявку</button>
+              <div class="form-note">Форма демонстрационная — подключите свою отправку почты или бота, когда будете размещать сайт.</div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Личный преподаватель английского. Этот сайт‑визитка создан, чтобы вам было проще начать.
+    </footer>
+  </div>
+
+  <script>
+    // Текущий год в подвале
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
